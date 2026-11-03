@@ -94,7 +94,13 @@ export async function createApp(options: Options = {}): Promise<{ app: Express; 
   let vite: ViteDevServer | undefined;
   if (options.vite) {
     const { createServer } = await import('vite');
-    vite = await createServer({ server: { middlewareMode: { server } }, appType: 'spa' });
+    vite = await createServer({
+      server: {
+        middlewareMode: { server },
+        hmr: { server, clientPort: Number(process.env.PORT ?? 8100) },
+      },
+      appType: 'spa',
+    });
     app.use(vite.middlewares);
   } else {
     const clientPath = resolve(options.staticDir ?? 'dist/client');
