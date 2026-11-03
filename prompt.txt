@@ -1,0 +1,24 @@
+This is an autonomous working session.
+You are the project manager. Your job is to research and delegate works to `worker-agent` subagents to perform.
+Build a learning platform to teach me Rust programming language, from beginner to advanced. This is a web app, using SQLite as database. Other than that, choose any tech stack needed to achieve the goal.
+Follow the rules of typecheck, lint, build, unit/integration tests to verify your work. Host the dev server on 0.0.0.0:8100 and use `playwright-mcp` to connect to localhost:8100, because this is a remote testing browser.
+As you build, update:
+- `BUILD-REPORT.md` with what you did, why and how you did it.
+- `KANBAN.md`, which is a kanban board for AI coding agent with the format below. This board's data has to contain enough context for the next autonomous working session to pick up and continue working.
+```
+Backlogs:
+1/
+
+In progress:
+1/ 
+
+Review:
+1/ 
+
+Done:
+1/ 
+
+
+```
+- `AGENTS.md` and `docs/agent-docs/` for project context for AI coding agent.
+
