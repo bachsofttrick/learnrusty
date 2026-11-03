@@ -4,12 +4,12 @@ Session date: 2026-11-03. Tests were run against this repository, not a mock app
 
 ## Command gates
 
-- `npm run typecheck`: passed.
-- `npm run lint`: passed.
-- `npm test`: 15 tests passed across three files. Coverage includes content integrity/reconstruction, all 24 lesson and 12 challenge completions, all accepted challenge alternatives, answer privacy, validation, concurrent XP idempotency, UTC day/week/streak boundaries, bookmarks, notes, settings, and on-disk persistence.
-- `npm run build`: passed. Both production client assets and bundled server were generated.
+- `bun run typecheck`: passed.
+- `bun run lint`: passed.
+- `bun run test`: 15 tests passed across three files. Coverage includes content integrity/reconstruction, all 24 lesson and 12 challenge completions, all accepted challenge alternatives, answer privacy, validation, concurrent XP idempotency, UTC day/week/streak boundaries, bookmarks, notes, settings, and on-disk persistence.
+- `bun run build`: passed. Both production client assets and bundled server were generated.
 - `node scripts/smoke-production.mjs`: passed. A separate production process on port 8101 served built HTML/JavaScript and SPA deep links. The test verified zero defaults, private-answer field exclusion from client assets, note CRUD, and bookmarks/notes/goals after an actual process restart. Its temporary database was removed afterwards.
-- `npm audit`: zero reported vulnerabilities.
+- Dependency audit in the original npm-based release: zero reported vulnerabilities.
 - `git diff --check`: passed.
 
 ## Playwright MCP browser acceptance

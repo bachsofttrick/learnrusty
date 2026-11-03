@@ -23,7 +23,7 @@ The first release is implemented. Typecheck, lint, all 15 unit/integration tests
 
 ### Integration findings and resolution
 - The initial desktop app renders through Playwright MCP at `http://localhost:8100` with actual zero-progress data.
-- Review identified integration issues before acceptance: the original test-tool versions failed to resolve Node's SQLite builtin, Vite HMR attempted a separate unreachable port, quiz option indexes needed tighter bounds, and the weekly activity UI incorrectly displayed all 30 API dates. Workers corrected these with focused tests and UI fixes. Current tools include Vite 8.3.5 and Vitest 5.1.0; `npm audit` reports zero vulnerabilities.
+- Review identified integration issues before acceptance: the original test-tool versions failed to resolve Node's SQLite builtin, Vite HMR attempted a separate unreachable port, quiz option indexes needed tighter bounds, and the weekly activity UI incorrectly displayed all 30 API dates. Workers corrected these with focused tests and UI fixes. Current tools include Vite 8.3.5 and Vitest 5.1.0; the original npm-based release's `npm audit` reported zero vulnerabilities.
 - An independent contract QA review is in `docs/agent-docs/qa-review.md`. It identifies required evidence rather than claiming implementation success.
 - Added a standalone production smoke test at `scripts/smoke-production.mjs` to exercise built assets and SQLite-backed note, bookmark and goal persistence across an actual process restart. It uses an isolated temporary database and port 8101.
 
@@ -39,3 +39,7 @@ The first release is implemented. Typecheck, lint, all 15 unit/integration tests
 Code and documentation are committed in coherent increments: architecture, operations, curriculum, backend, answer-distribution review, HMR, frontend and verification. The server is left running on `0.0.0.0:8100` for the learner.
 
 This is a single-user workspace. Public deployment requires access control and per-user isolation. Deterministic practice is explicitly labeled; real Rust compilation is linked through the official Playground. Rust code examples are not compiler-verified, and targeted keyboard checks do not constitute a full accessibility certification.
+
+## Package manager migration
+
+Migrated the npm lockfile to `bun.lock` with Bun 1.4.4. Bun is the package manager and script runner; Node 26 remains the application runtime for the built-in SQLite API. Updated setup, acceptance, operations and smoke-test commands. Bun typecheck, lint, all 15 tests, production build and the production restart smoke passed after migration.

@@ -4,10 +4,10 @@ These scenarios define the first release's browser acceptance. Outcomes and comm
 
 ## Automated gates
 
-1. `npm run typecheck`: client, shared types, content and server compile cleanly.
-2. `npm run lint`: source and tests pass the repository lint policy.
-3. `npm test`: content integrity, isolated SQLite behavior and HTTP integration checks pass.
-4. `npm run build`: production client and server artifacts are generated.
+1. `bun run typecheck`: client, shared types, content and server compile cleanly.
+2. `bun run lint`: source and tests pass the repository lint policy.
+3. `bun run test`: content integrity, isolated SQLite behavior and HTTP integration checks pass.
+4. `bun run build`: production client and server artifacts are generated.
 5. Start the production process on a separate temporary database/port when supported; verify health, HTML and client assets independently of Vite development middleware.
 
 ## Browser on desktop

@@ -4,22 +4,22 @@ A personal workspace for learning Rust, from your first `fn main()` to ownership
 
 ## Run locally
 
-Requires **Node.js 26** and npm.
+Requires **Node.js 26** and Bun.
 
 ```sh
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 Open **http://localhost:8100**. The development server binds to `0.0.0.0:8100` for remote-browser access.
 
 ```sh
-npm run typecheck
-npm run lint
-npm test
-npm run build
+bun run typecheck
+bun run lint
+bun run test
+bun run build
 node scripts/smoke-production.mjs
-npm start
+bun run start
 ```
 
 The production command serves the built application and API from one process. Build before starting production.

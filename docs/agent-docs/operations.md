@@ -2,11 +2,11 @@
 
 ## Startup
 
-Use Node 26. The runtime's built-in `node:sqlite` avoids installing a separate SQLite service. Install with `npm install` (or `npm ci` once the lockfile exists), then run `npm run dev`.
+Use Node 26. The runtime's built-in `node:sqlite` avoids installing a separate SQLite service. Install dependencies with `bun install`, then run `bun run dev`.
 
 The required development address is `0.0.0.0:8100`; the remote Playwright MCP browser connects to `http://localhost:8100`. A different host in the browser may resolve to a different machine.
 
-Production uses `npm run build` followed by `npm start`. Run all verification gates before considering a build ready.
+Production uses `bun run build` followed by `bun run start`. Run all verification gates before considering a build ready.
 
 Run `node scripts/smoke-production.mjs` after building to verify the production server independently. It creates and removes its own temporary database, uses port 8101 by default (`SMOKE_PORT` overrides it), and verifies persistence across a process restart. In this environment `/tmp/opencode` is owned by root and unwritable by the Node user, so fixtures use the writable OS temporary directory instead.
 

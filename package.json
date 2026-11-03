@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "packageManager": "bun@1.4.4",
   "scripts": {
     "dev": "tsx server/index.ts",
     "start": "NODE_ENV=production node dist/server/index.js",

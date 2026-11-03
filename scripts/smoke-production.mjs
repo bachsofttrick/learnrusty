@@ -13,7 +13,7 @@ let output = '';
 
 async function startServer() {
   output = '';
-  child = spawn('npm', ['start'], {
+  child = spawn('bun', ['run', 'start'], {
     cwd: process.cwd(),
     env: { ...process.env, NODE_ENV: 'production', PORT: port, DATABASE_PATH: join(directory, 'smoke.sqlite') },
     detached: true,

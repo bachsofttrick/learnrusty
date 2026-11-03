@@ -43,7 +43,7 @@ Rustpath is a self-hosted, single-learner Rust learning platform. A fresh databa
 - Project manager: shared contract, project docs, integration review, browser acceptance, commits.
 
 ## Verification
-Run `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`. Verify the actual app through Playwright MCP at `http://localhost:8100`, including mobile layout, quiz progress persistence, practice and note CRUD. Record actual outcomes in BUILD-REPORT.md.
+Run `bun run typecheck`, `bun run lint`, `bun run test`, `bun run build`. Verify the actual app through Playwright MCP at `http://localhost:8100`, including mobile layout, quiz progress persistence, practice and note CRUD. Record actual outcomes in BUILD-REPORT.md.
 
 ## Research
 - React data-fetch cleanup: https://react.dev/reference/react/useEffect (queried via Context7).
