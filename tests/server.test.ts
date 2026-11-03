@@ -21,7 +21,7 @@ afterEach(() => {
   for (const path of tempDirs.splice(0)) rmSync(path, { recursive: true, force: true });
 });
 
-describe('Rustpath API', () => {
+describe('LearnRusty API', () => {
   it('starts with honest zero progress and returns curriculum summaries', async () => {
     const { app } = await testServer();
     const dashboard = await request(app).get('/api/dashboard').expect(200);
@@ -147,7 +147,7 @@ describe('Rustpath API', () => {
   });
 
   it('persists completion across database reopen', async () => {
-    const directory = mkdtempSync(join(tmpdir(), 'rustpath-'));
+    const directory = mkdtempSync(join(tmpdir(), 'learnrusty-'));
     tempDirs.push(directory);
     const path = join(directory, 'progress.sqlite');
     const first = await testServer(path);

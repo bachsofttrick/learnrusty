@@ -31,13 +31,13 @@ export function NotebookView({
     } else if (confirmDelete === null && dialog?.open) dialog.close();
   }, [confirmDelete]);
   useEffect(() => {
-    const lessonId = sessionStorage.getItem("rustpath-note-lesson");
-    const title = sessionStorage.getItem("rustpath-note-title");
+    const lessonId = sessionStorage.getItem("learnrusty-note-lesson");
+    const title = sessionStorage.getItem("learnrusty-note-title");
     if (lessonId) {
       setDraft({ title: title ? `Notes on ${title}` : "", body: "", lessonId });
       setEditing("new");
-      sessionStorage.removeItem("rustpath-note-lesson");
-      sessionStorage.removeItem("rustpath-note-title");
+      sessionStorage.removeItem("learnrusty-note-lesson");
+      sessionStorage.removeItem("learnrusty-note-title");
     }
   }, []);
   const filtered = useMemo(

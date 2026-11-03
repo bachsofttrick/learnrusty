@@ -12,7 +12,7 @@ Run `node scripts/smoke-production.mjs` after building to verify the production 
 
 ## Persistence
 
-`DATABASE_PATH` overrides the default `data/rustpath.sqlite`. Its parent directory must be writable. The application creates its schema automatically. Curriculum content ships as typed application data; learner records live in SQLite.
+`DATABASE_PATH` overrides the default `data/learnrusty.sqlite`. Its parent directory must be writable. The application creates its schema automatically. Curriculum content ships as typed application data; learner records live in SQLite.
 
 For a simple consistent backup, stop the server and copy the database together with any `-wal` and `-shm` sidecars if present. Prefer SQLite's backup API for online backups. Keep backups outside the repository and test a restore against an alternate `DATABASE_PATH`. Never replace a learner's database as part of a code deployment.
 

@@ -1,4 +1,4 @@
-# Rustpath agent documentation index
+# LearnRusty agent documentation index
 
 Start with [KANBAN.md](KANBAN.md) for current work and [BUILD-REPORT.md](BUILD-REPORT.md) for delivery history, then read the architecture before changing the application.
 

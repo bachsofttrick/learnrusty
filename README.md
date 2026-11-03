@@ -1,4 +1,4 @@
-# rustpath
+# learnrusty
 
 A personal workspace for learning Rust, from your first `fn main()` to ownership, traits, concurrency and advanced language concepts.
 
@@ -37,7 +37,7 @@ Practice checks specific missing expressions against accepted answers. It does *
 
 ## Storage and deployment
 
-SQLite stores progress, bookmarks, notes and settings at `data/rustpath.sqlite` by default. Set `DATABASE_PATH` to change the location. Application data and generated assets are excluded from Git. See [the operating guide](docs/agent-docs/operations.md) for backup and verification.
+SQLite stores progress, bookmarks, notes and settings at `data/learnrusty.sqlite` by default. Set `DATABASE_PATH` to change the location. Application data and generated assets are excluded from Git. See [the operating guide](docs/agent-docs/operations.md) for backup and verification.
 
 This release is a **trusted, single-user workspace**. Anyone who can reach the server can read and change that workspace. Use a trusted network or an authenticated reverse proxy. Add authentication and per-user data isolation before public or multi-user deployment.
 

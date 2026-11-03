@@ -1,12 +1,12 @@
-# Rustpath architecture and delivery contract
+# LearnRusty architecture and delivery contract
 
 ## Product
-Rustpath is a self-hosted, single-learner Rust learning platform. A fresh database starts with honest zero progress. The dashboard, searchable curriculum, lesson reader with knowledge checks, fill-in-the-blank practice, bookmarks, notes and curated resources form the first release. All curriculum levels are accessible from the start.
+LearnRusty is a self-hosted, single-learner Rust learning platform. A fresh database starts with honest zero progress. The dashboard, searchable curriculum, lesson reader with knowledge checks, fill-in-the-blank practice, bookmarks, notes and curated resources form the first release. All curriculum levels are accessible from the start.
 
 ## Stack and constraints
 - React and TypeScript client, Vite assets, Express 5 API, Node built-in SQLite. Runtime: Node 26 (available in this environment). No ORM or native addon needed.
 - One Express HTTP server on `0.0.0.0:8100`, with Vite middleware in development and static `dist/client` assets in production.
-- SQLite file defaults to `data/rustpath.sqlite`; override with `DATABASE_PATH`. Tests use isolated temporary or in-memory databases.
+- SQLite file defaults to `data/learnrusty.sqlite`; override with `DATABASE_PATH`. Tests use isolated temporary or in-memory databases.
 - This is a trusted, single-user application. Authentication and public multi-user deployment are outside this release.
 - Practice validates a specific missing token/expression against accepted answers. Label it clearly; arbitrary Rust compilation is outside this release. Link to the official Rust Playground for real compilation.
 - Use parameterized SQL, bounded/validated input, JSON errors, idempotent completions and transaction-safe progress. Render notes as plain text.

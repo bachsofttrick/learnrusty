@@ -1,4 +1,4 @@
-# Rustpath build report
+# LearnRusty build report
 
 ## Session: 2026-11-03
 

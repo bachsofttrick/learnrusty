@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
-const directory = await mkdtemp(join(tmpdir(), 'rustpath-smoke-'));
+const directory = await mkdtemp(join(tmpdir(), 'learnrusty-smoke-'));
 const port = process.env.SMOKE_PORT || '8101';
 const baseUrl = `http://127.0.0.1:${port}`;
 let child;
@@ -26,7 +26,7 @@ async function startServer() {
   for (let attempt = 0; attempt < 100; attempt += 1) {
     if (spawnError) throw spawnError;
     assert.equal(child.exitCode, null, `Production server exited:\n${output}`);
-    if (!output.includes(`Rustpath listening on http://0.0.0.0:${port}`)) {
+    if (!output.includes(`LearnRusty listening on http://0.0.0.0:${port}`)) {
       await delay(100);
       continue;
     }

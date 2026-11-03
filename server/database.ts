@@ -2,7 +2,7 @@ import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
-export function openDatabase(filename = process.env.DATABASE_PATH ?? 'data/rustpath.sqlite') {
+export function openDatabase(filename = process.env.DATABASE_PATH ?? 'data/learnrusty.sqlite') {
   const path = filename === ':memory:' ? filename : resolve(filename);
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
   const db = new DatabaseSync(path);

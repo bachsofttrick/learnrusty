@@ -137,11 +137,11 @@ export default function App() {
         />
       )}
       <aside className={`sidebar ${mobileOpen ? "sidebar-open" : ""}`}>
-        <a className="brand" href="#/dashboard" aria-label="rustpath dashboard">
+        <a className="brand" href="#/dashboard" aria-label="learnrusty dashboard">
           <span className="brand-mark">
             <span />
           </span>
-          <span>rustpath</span>
+          <span>LearnRusty</span>
         </a>
         <div className="side-caption">YOUR SPACE</div>
         <nav
@@ -181,7 +181,7 @@ export default function App() {
             </div>
           </div>
           <div className="side-footer">
-            Rustpath <span>·</span> v1.0
+            LearnRusty <span>·</span> v1.0
           </div>
         </div>
       </aside>
@@ -307,8 +307,8 @@ export default function App() {
                 onBack={() => go({ page: "path" })}
                 onProgress={sync}
                 onTakeNote={(lessonId, title) => {
-                  sessionStorage.setItem("rustpath-note-lesson", lessonId);
-                  sessionStorage.setItem("rustpath-note-title", title);
+                  sessionStorage.setItem("learnrusty-note-lesson", lessonId);
+                  sessionStorage.setItem("learnrusty-note-title", title);
                   go({ page: "notes" });
                 }}
               />
