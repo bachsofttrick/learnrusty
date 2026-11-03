@@ -22,3 +22,5 @@ Done:
 ```
 - `AGENTS.md` and `docs/agent-docs/` for project context for AI coding agent.
 Git commit often. Each commit should be small enough that a human can review to understand your work and context behind each change.
+
+[Should have said: `AGENTS.md` is the entry point and index for docs/agent-docs/. These are for project contexts for AI coding agent.]
