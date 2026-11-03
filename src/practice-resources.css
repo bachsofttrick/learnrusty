@@ -80,7 +80,7 @@
   border-radius: 6px;
   background: #f3f0ea;
   color: #9c725c;
-  font-size: 9px;
+  font-size: 12px;
 }
 .challenge-list-item > span:nth-child(2) {
   display: grid;
@@ -99,7 +99,7 @@
   color: #92938b;
 }
 .done-tag {
-  font-size: 8px;
+  font-size: 12px;
   color: #68815e;
 }
 .challenge-work {
@@ -115,7 +115,7 @@
   gap: 10px;
 }
 .challenge-header .eyebrow {
-  font-size: 8px;
+  font-size: 12px;
 }
 .challenge-header .eyebrow span {
   padding: 0 4px;
@@ -124,7 +124,7 @@
 .challenge-header h2 {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: 23px;
+  font-size: 21px;
   margin: 6px 0;
 }
 .xp-chip {
@@ -175,7 +175,7 @@
   padding: 17px 15px;
   overflow: auto;
   font:
-    14px/1.8 ui-monospace,
+    12px/1.8 ui-monospace,
     SFMono-Regular,
     Menlo,
     monospace;
@@ -221,7 +221,7 @@
   margin: 4px 0;
 }
 .challenge-result small {
-  font-size: 9px;
+  font-size: 12px;
   color: #718269;
 }
 .hint-row {

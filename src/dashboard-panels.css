@@ -35,11 +35,11 @@
   margin: 12px 0 9px;
 }
 .goal-count strong {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 600;
 }
 .goal-count span {
-  font-size: 10px;
+  font-size: 12px;
   color: #888a82;
 }
 .goal-track {
@@ -61,7 +61,7 @@
   align-items: center;
   margin-top: 8px;
   color: #8d8e87;
-  font-size: 9px;
+  font-size: 12px;
   gap: 8px;
 }
 .goal-bottom label {
@@ -74,13 +74,13 @@
   background: #f7f5f1;
   border-radius: 4px;
   color: #66685f;
-  font-size: 9px;
+  font-size: 12px;
   padding: 5px;
 }
 .activity-label {
   margin-top: 13px;
   color: #a09f97;
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.85px;
 }
@@ -102,14 +102,14 @@
   background: #f2f0ea;
   display: grid;
   place-items: center;
-  font-size: 9px;
+  font-size: 12px;
   color: #fff;
 }
 .activity-day > span.activity-active {
   background: color-mix(in srgb, #768a68 calc(var(--activity) * 100%), #d7ddd0);
 }
 .activity-day small {
-  font-size: 8px;
+  font-size: 12px;
 }
 .next-panel {
   position: relative;
@@ -118,12 +118,12 @@
 .next-panel h3 {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: 20px;
+  font-size: 18px;
   max-width: 280px;
   margin: 10px 0 7px;
 }
 .next-panel p {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
   color: #858780;
   max-width: 310px;
@@ -138,17 +138,17 @@
   gap: 8px;
   color: #eee9e2;
   font-family: ui-monospace, monospace;
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 600;
   transform: rotate(-9deg);
 }
 .next-decoration span:nth-child(2) {
-  font-size: 30px;
+  font-size: 28px;
 }
 .page-footer {
   text-align: center;
   color: #aaa9a1;
-  font-size: 9px;
+  font-size: 12px;
   padding: 26px 0 0;
 }
 .page-footer span {
@@ -169,7 +169,7 @@
     align-items: flex-start;
   }
   .welcome-row h1 {
-    font-size: 28px;
+    font-size: 26px;
   }
   .welcome-copy {
     max-width: 300px;
@@ -205,14 +205,14 @@
     gap: 5px;
   }
   .stat-top span {
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.4px;
   }
   .section-heading {
     align-items: flex-end;
   }
   .section-heading h2 {
-    font-size: 21px;
+    font-size: 19px;
   }
   .section-heading > .text-link {
     font-size: 12px;
