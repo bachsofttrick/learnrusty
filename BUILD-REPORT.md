@@ -14,4 +14,28 @@ I selected React, TypeScript, Vite, Express 5 and the Node built-in SQLite API. 
 - Practice is explicitly scoped to fill-in-the-blank validation. The application will link to Rust Playground for real execution rather than claim to compile Rust.
 
 ### Verification
-Implementation and verification are in progress. Final results will be recorded after the code is integrated.
+The first release is implemented. Typecheck, lint, all 15 unit/integration tests, production build, production restart smoke, and dependency audit pass. Remote Playwright MCP acceptance passed desktop/mobile learning, practice, notebook, persistence and error-recovery workflows. Detailed evidence and limitations are in `docs/agent-docs/verification.md`.
+
+### Curriculum delivery and review
+- The curriculum worker delivered 24 original lessons in six four-lesson modules: getting started, ownership and borrowing, Rust in practice, abstractions, systems Rust and advanced Rust. Each lesson has three explanatory sections, examples, two knowledge checks, a takeaway and an official reference link.
+- Added 12 deterministic exercises across all three difficulty levels. My review caught mismatches between several blank templates and their accepted answers (a duplicated macro exclamation mark, an Option pattern prompt, and the leading dot in `.await`). The worker corrected them and added exact reconstruction checks for all 12 canonical answers.
+- The curriculum's four integrity/reconstruction tests, TypeScript check and targeted content lint pass. Rust snippets have been reviewed against references but have not been compiled with `rustc`, which is not installed in this environment.
+
+### Integration findings and resolution
+- The initial desktop app renders through Playwright MCP at `http://localhost:8100` with actual zero-progress data.
+- Review identified integration issues before acceptance: the original test-tool versions failed to resolve Node's SQLite builtin, Vite HMR attempted a separate unreachable port, quiz option indexes needed tighter bounds, and the weekly activity UI incorrectly displayed all 30 API dates. Workers corrected these with focused tests and UI fixes. Current tools include Vite 8.3.5 and Vitest 5.1.0; `npm audit` reports zero vulnerabilities.
+- An independent contract QA review is in `docs/agent-docs/qa-review.md`. It identifies required evidence rather than claiming implementation success.
+- Added a standalone production smoke test at `scripts/smoke-production.mjs` to exercise built assets and SQLite-backed note, bookmark and goal persistence across an actual process restart. It uses an isolated temporary database and port 8101.
+
+### Interface and acceptance
+- Delivered a responsive editorial interface with a rust-orange identity, off-white workspace, charcoal/green code hero, honest statistics, module cards and a seven-day activity view. Navigation includes Dashboard, Learning path, Practice, My notebook and Resources.
+- Added level/search/bookmark filters, native-radio knowledge checks with explanations and retries, next-lesson navigation, expression prompts and hints, lesson-linked notes, native delete confirmation, visible save/errors and retry handling. Server-side seeds stay out of client assets.
+- Browser testing caught a missing mobile-shell breakpoint: the desktop offset widened a 390 px page to 693 px. The frontend worker added real off-canvas navigation and responsive grids, then all six routes passed width checks at 320, 390, 768 and 1440 px. Reading text is 16 px; quiz focus is visible and keyboard-operable.
+- Verified SQLite-backed state through browser reloads and a separate production process restart. All mutating browser tests used `data/browser-acceptance.sqlite`; the default learner database was left with zero progress.
+- Checked literal rendering of saved script-like note text and delayed-response navigation safety. Intentionally injected API failures showed errors and recovered on retry.
+- Added an independent full-journey integration test covering every lesson and challenge, including idempotent retries and completion of the entire path.
+
+### Delivery and remaining boundaries
+Code and documentation are committed in coherent increments: architecture, operations, curriculum, backend, answer-distribution review, HMR, frontend and verification. The server is left running on `0.0.0.0:8100` for the learner.
+
+This is a single-user workspace. Public deployment requires access control and per-user isolation. Deterministic practice is explicitly labeled; real Rust compilation is linked through the official Playground. Rust code examples are not compiler-verified, and targeted keyboard checks do not constitute a full accessibility certification.

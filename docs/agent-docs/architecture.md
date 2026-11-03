@@ -28,6 +28,14 @@ Rustpath is a self-hosted, single-learner Rust learning platform. A fresh databa
 - `DELETE /api/notes/:id` -> status 204
 - `PUT /api/settings` body `{weeklyGoal: number}` (integer 1..21) -> `{weeklyGoal: number}`
 
+### Date, input and safety details
+- Activity contains 30 consecutive UTC `YYYY-MM-DD` dates, oldest first, including zero-activity dates and today. Each count combines first-time lesson and challenge completions.
+- The week starts Monday at 00:00 UTC. Weekly goal progress counts only lesson completions. The streak is the consecutive active-day chain ending today or yesterday; an older latest activity gives zero.
+- The completion tables use unique item IDs and atomic insert-on-conflict handling. Concurrent duplicate correct submissions award exactly one completion and one XP increment.
+- Note titles are nonblank and at most 120 characters; note bodies are at most 20,000 characters at the API (the editor limits to 10,000). Lesson attachments must refer to an existing lesson. Challenge answers are nonblank, at most 1,000 characters, compared after trimming/collapsing whitespace, preserving token boundaries. The JSON body limit is 32 KB; oversized requests return JSON 413.
+- Only completed learning state persists; unsubmitted quiz choices and exercise attempts reset on navigation. Seed answer fields remain server-side and outside browser assets. Post-submission explanations intentionally teach the answer.
+- Notes remain escaped plain text in cards, editing, search and linked displays. API errors contain a safe `error` string, never a stack trace.
+
 ## Ownership during parallel implementation
 - Foundation worker: package/configuration files, `server/`, API tests. Do not change shared types without coordination.
 - Curriculum worker: `content/` and content tests only. Export `modules`, `lessons`, `challenges` from `content/curriculum.ts`. Long content can be split into nearby files.

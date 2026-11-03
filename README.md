@@ -18,6 +18,7 @@ npm run typecheck
 npm run lint
 npm test
 npm run build
+node scripts/smoke-production.mjs
 npm start
 ```
 

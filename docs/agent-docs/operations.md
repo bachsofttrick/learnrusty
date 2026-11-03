@@ -8,6 +8,8 @@ The required development address is `0.0.0.0:8100`; the remote Playwright MCP br
 
 Production uses `npm run build` followed by `npm start`. Run all verification gates before considering a build ready.
 
+Run `node scripts/smoke-production.mjs` after building to verify the production server independently. It creates and removes its own temporary database, uses port 8101 by default (`SMOKE_PORT` overrides it), and verifies persistence across a process restart. In this environment `/tmp/opencode` is owned by root and unwritable by the Node user, so fixtures use the writable OS temporary directory instead.
+
 ## Persistence
 
 `DATABASE_PATH` overrides the default `data/rustpath.sqlite`. Its parent directory must be writable. The application creates its schema automatically. Curriculum content ships as typed application data; learner records live in SQLite.
