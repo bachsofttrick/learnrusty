@@ -9,7 +9,7 @@ export const systemsLessons: LessonSeed[] = [
       { title: 'RefCell checks borrowing at runtime', body: 'RefCell<T> enforces borrowing rules dynamically: many immutable borrows or one mutable borrow at a time. A violation panics at runtime rather than being rejected at compile time. Rc<RefCell<T>> combines shared ownership and interior mutability for appropriate single-threaded graphs.', code: 'use std::cell::RefCell;\nlet value = RefCell::new(4);\n*value.borrow_mut() += 1;\nassert_eq!(*value.borrow(), 5);' },
     ], takeaway: 'Box gives single heap ownership, Rc shares ownership on one thread, and RefCell moves borrow checking to runtime.', resourceUrl: 'https://doc.rust-lang.org/book/ch15-00-smart-pointers.html',
     quizzes: [
-      { question: 'Which pointer shares ownership in a single-threaded program?', options: ['Rc<T>', 'Box<T>', 'Arc<T> only'], correctIndex: 0, explanation: 'Rc provides reference-counted shared ownership without thread safety.' },
+      { question: 'Which pointer shares ownership in a single-threaded program?', options: ['Box<T>', 'Arc<T> only', 'Rc<T>'], correctIndex: 2, explanation: 'Rc provides reference-counted shared ownership without thread safety.' },
       { question: 'When does RefCell detect conflicting borrows?', options: ['At runtime', 'At link time', 'Only during formatting'], correctIndex: 0, explanation: 'RefCell checks borrow rules dynamically and panics on violation.' },
     ],
   },
@@ -21,8 +21,8 @@ export const systemsLessons: LessonSeed[] = [
       { title: 'Handle lock and thread failures', body: 'Mutex::lock can fail if another thread panicked while holding the lock; its result carries a poison error and the guard. Thread join also returns a Result because a child thread may panic. Production code should choose an explicit recovery or reporting policy.', code: 'let worker = std::thread::spawn(|| "done");\nmatch worker.join() {\n    Ok(message) => println!("{message}"),\n    Err(_) => eprintln!("worker failed"),\n}' },
     ], takeaway: 'Join handles completion; Arc shares ownership between threads, and Mutex serializes access to mutable shared data.', resourceUrl: 'https://doc.rust-lang.org/book/ch16-00-concurrency.html',
     quizzes: [
-      { question: 'What does Mutex::lock provide?', options: ['Exclusive access through a guard', 'A new operating-system process', 'An immutable snapshot'], correctIndex: 0, explanation: 'The lock guard holds exclusive access until it is dropped.' },
-      { question: 'Why use Arc instead of Rc across threads?', options: ['Arc uses atomic reference counting', 'Arc always clones inner data', 'Rc is automatically synchronized'], correctIndex: 0, explanation: 'Arc is thread-safe reference counting; Rc is not Send or Sync.' },
+      { question: 'What does Mutex::lock provide?', options: ['A new operating-system process', 'An immutable snapshot', 'Exclusive access through a guard'], correctIndex: 2, explanation: 'The lock guard holds exclusive access until it is dropped.' },
+      { question: 'Why use Arc instead of Rc across threads?', options: ['Arc always clones inner data', 'Arc uses atomic reference counting', 'Rc is automatically synchronized'], correctIndex: 1, explanation: 'Arc is thread-safe reference counting; Rc is not Send or Sync.' },
     ],
   },
   {
@@ -33,8 +33,8 @@ export const systemsLessons: LessonSeed[] = [
       { title: 'Sync means shared references are safe', body: 'Sync marks types whose shared references can be safely used across threads. A type T is Sync when &T is Send. Arc<T> can be shared across threads only when T is thread-safe to share; wrapping data in Arc alone does not make unsynchronized mutation safe.', code: 'use std::sync::Arc;\nlet shared = Arc::new(vec![1, 2, 3]);\nlet reader = Arc::clone(&shared);\nlet worker = std::thread::spawn(move || reader.len());\nassert_eq!(worker.join().unwrap(), 3);' },
     ], takeaway: 'Channels transfer owned messages; Send permits cross-thread moves, while Sync permits safe cross-thread shared references.', resourceUrl: 'https://doc.rust-lang.org/book/ch16-04-extensible-concurrency-sync-and-send.html',
     quizzes: [
-      { question: 'What does Send guarantee about a type?', options: ['Ownership can safely move between threads', 'Any number of mutable references are safe', 'The type is heap allocated'], correctIndex: 0, explanation: 'Send is the marker trait for safe ownership transfer across threads.' },
-      { question: 'Does Arc by itself make unsynchronized mutation safe?', options: ['No, the inner type still needs safe synchronization', 'Yes, every Arc is mutable', 'Yes, but only for integers'], correctIndex: 0, explanation: 'Arc synchronizes its reference count, not arbitrary mutation of its contents.' },
+      { question: 'What does Send guarantee about a type?', options: ['Any number of mutable references are safe', 'The type is heap allocated', 'Ownership can safely move between threads'], correctIndex: 2, explanation: 'Send is the marker trait for safe ownership transfer across threads.' },
+      { question: 'Does Arc by itself make unsynchronized mutation safe?', options: ['Yes, every Arc is mutable', 'No, the inner type still needs safe synchronization', 'Yes, but only for integers'], correctIndex: 1, explanation: 'Arc synchronizes its reference count, not arbitrary mutation of its contents.' },
     ],
   },
   {
@@ -45,8 +45,8 @@ export const systemsLessons: LessonSeed[] = [
       { title: 'Async helps with waiting, not CPU speed', body: 'Async is especially useful for many tasks that spend time waiting on I/O. Await points let the executor suspend one task and poll another. CPU-heavy work still consumes CPU, and a blocking operation inside an async task can stall the executor thread. Async and threads solve related but distinct scheduling problems.', code: 'async fn fetch_then_count() -> usize {\n    let body = fetch_text().await;\n    body.len()\n}' },
     ], takeaway: 'Async functions return futures; an executor runtime polls them, making async useful for concurrent waiting rather than automatic CPU parallelism.', resourceUrl: 'https://doc.rust-lang.org/book/ch17-00-async-await.html',
     quizzes: [
-      { question: 'What does calling an async function produce?', options: ['A Future value', 'A new operating-system thread', 'A completed String in every case'], correctIndex: 0, explanation: 'An async function call constructs a future; an executor must drive it.' },
-      { question: 'What does an async runtime commonly provide?', options: ['An executor that polls futures', 'The Rust compiler', 'Ownership checking at runtime'], correctIndex: 0, explanation: 'The executor schedules futures and the runtime often adds I/O integrations.' },
+      { question: 'What does calling an async function produce?', options: ['A new operating-system thread', 'A completed String in every case', 'A Future value'], correctIndex: 2, explanation: 'An async function call constructs a future; an executor must drive it.' },
+      { question: 'What does an async runtime commonly provide?', options: ['The Rust compiler', 'An executor that polls futures', 'Ownership checking at runtime'], correctIndex: 1, explanation: 'The executor schedules futures and the runtime often adds I/O integrations.' },
     ],
   },
 ];

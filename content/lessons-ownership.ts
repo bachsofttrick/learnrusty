@@ -9,8 +9,8 @@ export const ownershipLessons: LessonSeed[] = [
       { title: 'Clone makes duplication explicit', body: 'Call clone when an owned value needs an independent duplicate. Cloning a String allocates and copies its contents, so it has a cost that Copy values do not. Ownership makes cleanup predictable when each value leaves scope.', code: 'let first = String::from("learn");\nlet second = first.clone();\nprintln!("{first} / {second}");' },
     ], takeaway: 'Assignment moves most owned values; Copy duplicates simple values, while clone explicitly duplicates owned data.', resourceUrl: 'https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html',
     quizzes: [
-      { question: 'After `let b = a` for a String, what usually happens to a?', options: ['Its ownership moves to b', 'It is automatically cloned', 'It becomes a reference'], correctIndex: 0, explanation: 'String is not Copy, so assigning it transfers ownership.' },
-      { question: 'Which operation explicitly duplicates a String?', options: ['clone()', 'copy()', 'move()'], correctIndex: 0, explanation: 'String::clone creates an independent owned copy of its contents.' },
+      { question: 'After `let b = a` for a String, what usually happens to a?', options: ['It is automatically cloned', 'Its ownership moves to b', 'It becomes a reference'], correctIndex: 1, explanation: 'String is not Copy, so assigning it transfers ownership.' },
+      { question: 'Which operation explicitly duplicates a String?', options: ['copy()', 'move()', 'clone()'], correctIndex: 2, explanation: 'String::clone creates an independent owned copy of its contents.' },
     ],
   },
   {
@@ -22,7 +22,7 @@ export const ownershipLessons: LessonSeed[] = [
     ], takeaway: 'Borrow with & to read and &mut to modify; Rust prevents simultaneous conflicting borrows.', resourceUrl: 'https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html',
     quizzes: [
       { question: 'Which reference permits mutation through the borrow?', options: ['&mut T', '&T', 'T?'], correctIndex: 0, explanation: '&mut T is the exclusive mutable reference form.' },
-      { question: 'What reference rule prevents conflicting access?', options: ['Many shared references or one mutable reference', 'Exactly one reference total', 'Mutable references can always coexist'], correctIndex: 0, explanation: 'Rust allows multiple immutable borrows or a single mutable borrow at once.' },
+      { question: 'What reference rule prevents conflicting access?', options: ['Exactly one reference total', 'Many shared references or one mutable reference', 'Mutable references can always coexist'], correctIndex: 1, explanation: 'Rust allows multiple immutable borrows or a single mutable borrow at once.' },
     ],
   },
   {
@@ -33,7 +33,7 @@ export const ownershipLessons: LessonSeed[] = [
       { title: 'UTF-8 boundaries matter', body: 'String stores UTF-8 bytes, so indexes are byte offsets rather than character positions. A byte range must start and end at valid UTF-8 boundaries or slicing panics. Use chars() to iterate Unicode scalar values when character-wise processing is intended.', code: 'let greeting = "hé";\nfor character in greeting.chars() {\n    println!("{character}");\n}' },
     ], takeaway: 'Use &str for borrowed text; treat String indexes as UTF-8 byte offsets and respect character boundaries.', resourceUrl: 'https://doc.rust-lang.org/book/ch04-03-slices.html',
     quizzes: [
-      { question: 'What does a string slice borrow?', options: ['A range of UTF-8 data', 'A separately owned String', 'A vector of characters'], correctIndex: 0, explanation: '&str is a borrowed view over string data.' },
+      { question: 'What does a string slice borrow?', options: ['A separately owned String', 'A vector of characters', 'A range of UTF-8 data'], correctIndex: 2, explanation: '&str is a borrowed view over string data.' },
       { question: 'What do String range indexes count?', options: ['Bytes', 'Grapheme clusters', 'Words'], correctIndex: 0, explanation: 'String indexes are byte offsets and must land on UTF-8 boundaries.' },
     ],
   },
@@ -45,8 +45,8 @@ export const ownershipLessons: LessonSeed[] = [
       { title: 'Choose receivers intentionally', body: 'Use &self when a method only inspects data, &mut self when it changes fields, and self when it consumes the instance. Associated functions without a self parameter are often constructors and are called with the type name.', code: 'struct Counter { value: u32 }\nimpl Counter {\n    fn new() -> Self { Self { value: 0 } }\n    fn increment(&mut self) { self.value += 1; }\n}' },
     ], takeaway: 'Structs define related data; methods express behavior with receivers that clearly show ownership and mutation.', resourceUrl: 'https://doc.rust-lang.org/book/ch05-00-structs.html',
     quizzes: [
-      { question: 'Which method receiver allows a method to mutate fields?', options: ['&mut self', '&self', 'self: &str'], correctIndex: 0, explanation: '&mut self gives the method exclusive mutable access to the instance.' },
-      { question: 'How is a method commonly invoked on an instance?', options: ['instance.method()', 'Type::instance()', 'method->instance'], correctIndex: 0, explanation: 'Rust method-call syntax uses a dot after the instance.' },
+      { question: 'Which method receiver allows a method to mutate fields?', options: ['&self', 'self: &str', '&mut self'], correctIndex: 2, explanation: '&mut self gives the method exclusive mutable access to the instance.' },
+      { question: 'How is a method commonly invoked on an instance?', options: ['Type::instance()', 'instance.method()', 'method->instance'], correctIndex: 1, explanation: 'Rust method-call syntax uses a dot after the instance.' },
     ],
   },
 ];

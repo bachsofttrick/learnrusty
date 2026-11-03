@@ -9,7 +9,7 @@ export const advancedLessons: LessonSeed[] = [
       { title: 'Keep trait objects object-safe', body: 'A trait used as a trait object must meet dyn-compatibility rules. Methods that require a generic type parameter or return Self by value cannot generally be dispatched through a trait object. Separate such methods or constrain them with where Self: Sized when appropriate.', code: 'trait Describe {\n    fn description(&self) -> String;\n    fn duplicate(&self) -> Self where Self: Sized;\n}' },
     ], takeaway: 'Use dyn Trait for runtime-selected heterogeneous values and generic bounds for compile-time-selected implementations.', resourceUrl: 'https://doc.rust-lang.org/book/ch18-02-trait-objects.html',
     quizzes: [
-      { question: 'Which type can hold different concrete implementors behind one interface?', options: ['Box<dyn Draw>', 'Box<T: Draw>', 'Draw::Any'], correctIndex: 0, explanation: 'A boxed trait object erases the concrete type while retaining the trait interface.' },
+      { question: 'Which type can hold different concrete implementors behind one interface?', options: ['Box<T: Draw>', 'Draw::Any', 'Box<dyn Draw>'], correctIndex: 2, explanation: 'A boxed trait object erases the concrete type while retaining the trait interface.' },
       { question: 'How does a call through dyn Trait commonly dispatch?', options: ['At runtime through a vtable', 'At macro expansion only', 'By copying the concrete type'], correctIndex: 0, explanation: 'Trait objects use dynamic dispatch to select an implementation at runtime.' },
     ],
   },
@@ -21,8 +21,8 @@ export const advancedLessons: LessonSeed[] = [
       { title: 'Keep macro interfaces small', body: 'Macros can make concise APIs but errors may point into generated code and expansions can be harder to follow. Prefer a function when normal function syntax and fixed arguments suffice. Test macro calls as users will write them, including boundary forms such as an empty list when supported.', code: '#[test]\nfn sum_macro_adds_values() {\n    assert_eq!(sum!(1, 2, 3), 6);\n}' },
     ], takeaway: 'Declarative macros transform token patterns into syntax; use them when functions cannot express the needed call-site flexibility.', resourceUrl: 'https://doc.rust-lang.org/book/ch20-05-macros.html',
     quizzes: [
-      { question: 'When does a declarative macro expand?', options: ['Before the generated code is type checked', 'Only after the program starts', 'When a thread reaches its call'], correctIndex: 0, explanation: 'Macro expansion happens during compilation before type checking the expanded syntax.' },
-      { question: 'When is a normal function usually preferable to a macro?', options: ['When a fixed-argument call expresses the behavior', 'Whenever code has a loop', 'When a value is a String'], correctIndex: 0, explanation: 'Functions are simpler to read and diagnose when macro flexibility is unnecessary.' },
+      { question: 'When does a declarative macro expand?', options: ['Only after the program starts', 'When a thread reaches its call', 'Before the generated code is type checked'], correctIndex: 2, explanation: 'Macro expansion happens during compilation before type checking the expanded syntax.' },
+      { question: 'When is a normal function usually preferable to a macro?', options: ['Whenever code has a loop', 'When a value is a String', 'When a fixed-argument call expresses the behavior'], correctIndex: 2, explanation: 'Functions are simpler to read and diagnose when macro flexibility is unnecessary.' },
     ],
   },
   {
@@ -33,8 +33,8 @@ export const advancedLessons: LessonSeed[] = [
       { title: 'Encapsulate unsafe behind safe behavior', body: 'A safe abstraction can contain unsafe implementation details when it proves invariants for every safe caller. Prefer established safe APIs such as slice::split_at_mut rather than recreating pointer logic. The official Rust Book emphasizes that unsafe blocks are explicit trust boundaries, not evidence of correctness by themselves.', code: 'fn split_at(values: &mut [i32], middle: usize) -> (&mut [i32], &mut [i32]) {\n    values.split_at_mut(middle)\n}' },
     ], takeaway: 'Unsafe grants narrow unchecked operations; document and prove invariants, minimize unsafe scope, and expose a safe abstraction.', resourceUrl: 'https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html',
     quizzes: [
-      { question: 'What does unsafe change?', options: ['It permits specific operations with unchecked safety requirements', 'It disables all compiler checks', 'It automatically validates raw pointers'], correctIndex: 0, explanation: 'Unsafe enables specific operations while other compiler checks remain active.' },
-      { question: 'What belongs in a SAFETY comment?', options: ['Why the unsafe operation meets its required invariants', 'A description of every Rust keyword', 'The expected runtime speed'], correctIndex: 0, explanation: 'A SAFETY comment records the reasoning that upholds the operation contract.' },
+      { question: 'What does unsafe change?', options: ['It disables all compiler checks', 'It automatically validates raw pointers', 'It permits specific operations with unchecked safety requirements'], correctIndex: 2, explanation: 'Unsafe enables specific operations while other compiler checks remain active.' },
+      { question: 'What belongs in a SAFETY comment?', options: ['A description of every Rust keyword', 'Why the unsafe operation meets its required invariants', 'The expected runtime speed'], correctIndex: 1, explanation: 'A SAFETY comment records the reasoning that upholds the operation contract.' },
     ],
   },
   {
@@ -45,8 +45,8 @@ export const advancedLessons: LessonSeed[] = [
       { title: 'Build confidence with Cargo', body: 'Use cargo fmt to format code, cargo clippy to identify common issues, cargo test to run checks, and cargo build --release for an optimized binary. Test success, invalid input, missing files, and empty results. A clear help message and meaningful exit status make a CLI usable.', code: 'cargo fmt\ncargo clippy --all-targets --all-features\ncargo test\ncargo build --release' },
     ], takeaway: 'Keep parsing and I/O at the CLI boundary, make core transformations testable, and use Cargo’s formatting, lint, test, and build checks.', resourceUrl: 'https://doc.rust-lang.org/book/ch12-00-an-io-project.html',
     quizzes: [
-      { question: 'Where should argument parsing and terminal output generally live?', options: ['At the CLI boundary', 'Inside every transformation helper', 'In a global mutable static'], correctIndex: 0, explanation: 'Boundary code handles I/O while core functions remain independently testable.' },
-      { question: 'Which command runs the package test suite?', options: ['cargo test', 'cargo fmt', 'cargo build --release'], correctIndex: 0, explanation: 'cargo test runs unit, integration, and documentation tests.' },
+      { question: 'Where should argument parsing and terminal output generally live?', options: ['Inside every transformation helper', 'At the CLI boundary', 'In a global mutable static'], correctIndex: 1, explanation: 'Boundary code handles I/O while core functions remain independently testable.' },
+      { question: 'Which command runs the package test suite?', options: ['cargo fmt', 'cargo build --release', 'cargo test'], correctIndex: 2, explanation: 'cargo test runs unit, integration, and documentation tests.' },
     ],
   },
 ];

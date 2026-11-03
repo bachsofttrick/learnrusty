@@ -10,8 +10,8 @@ export const basicsLessons: LessonSeed[] = [
     ],
     takeaway: 'Cargo manages a Rust package, rustc compiles it, and main is the entry point of a binary.', resourceUrl: 'https://doc.rust-lang.org/book/ch01-00-getting-started.html',
     quizzes: [
-      { question: 'Which command creates a new binary package with Cargo?', options: ['cargo new hello_rust', 'rustc new hello_rust', 'cargo install hello_rust'], correctIndex: 0, explanation: 'cargo new scaffolds a package; cargo install installs an existing executable package.' },
-      { question: 'What does the exclamation mark signal in println!?', options: ['A macro invocation', 'An unsafe function call', 'A crate dependency'], correctIndex: 0, explanation: 'The ! syntax identifies a macro invocation; println! formats and prints a line.' },
+      { question: 'Which command creates a new binary package with Cargo?', options: ['rustc new hello_rust', 'cargo new hello_rust', 'cargo install hello_rust'], correctIndex: 1, explanation: 'cargo new scaffolds a package; cargo install installs an existing executable package.' },
+      { question: 'What does the exclamation mark signal in println!?', options: ['An unsafe function call', 'A crate dependency', 'A macro invocation'], correctIndex: 2, explanation: 'The ! syntax identifies a macro invocation; println! formats and prints a line.' },
     ],
   },
   {
@@ -24,7 +24,7 @@ export const basicsLessons: LessonSeed[] = [
     takeaway: 'Prefer immutable let bindings, use mut when reassignment is needed, and annotate types when inference is unclear.', resourceUrl: 'https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html',
     quizzes: [
       { question: 'What is required before reassigning a let binding?', options: ['Declare it with mut', 'Wrap it in Some', 'Add pub'], correctIndex: 0, explanation: 'Bindings are immutable unless mut is included in the declaration.' },
-      { question: 'What happens when let shadows an existing name?', options: ['A new binding is introduced', 'The original binding becomes mutable', 'The compiler merges their types'], correctIndex: 0, explanation: 'Shadowing creates a new binding, and its type may differ from the earlier binding.' },
+      { question: 'What happens when let shadows an existing name?', options: ['The original binding becomes mutable', 'A new binding is introduced', 'The compiler merges their types'], correctIndex: 1, explanation: 'Shadowing creates a new binding, and its type may differ from the earlier binding.' },
     ],
   },
   {
@@ -36,7 +36,7 @@ export const basicsLessons: LessonSeed[] = [
     ],
     takeaway: 'Typed function parameters clarify inputs; the final expression can return a value, and for loops iterate safely over items.', resourceUrl: 'https://doc.rust-lang.org/book/ch03-03-how-functions-work.html',
     quizzes: [
-      { question: 'How does a function declare that it returns i32?', options: ['-> i32 after its parameters', ': i32 before fn', '=> i32 after its name'], correctIndex: 0, explanation: 'Rust return types follow the parameter list using an arrow.' },
+      { question: 'How does a function declare that it returns i32?', options: [': i32 before fn', '=> i32 after its name', '-> i32 after its parameters'], correctIndex: 2, explanation: 'Rust return types follow the parameter list using an arrow.' },
       { question: 'Which loop is designed to iterate over an array’s items?', options: ['for', 'match', 'if'], correctIndex: 0, explanation: 'for consumes or borrows an iterator, commonly produced by an array or collection.' },
     ],
   },
@@ -49,8 +49,8 @@ export const basicsLessons: LessonSeed[] = [
     ],
     takeaway: 'Use Vec for growable ordered data; prefer get when an index may be out of bounds.', resourceUrl: 'https://doc.rust-lang.org/book/ch08-01-vectors.html',
     quizzes: [
-      { question: 'What does Vec::get return when the index is out of bounds?', options: ['None', 'A reference to zero', 'An empty vector'], correctIndex: 0, explanation: 'get represents absence as None inside an Option.' },
-      { question: 'What is the usual effect of vector indexing with an invalid index?', options: ['The program panics', 'It silently returns None', 'It inserts a default element'], correctIndex: 0, explanation: 'Indexing performs a bounds check and panics when the position does not exist.' },
+      { question: 'What does Vec::get return when the index is out of bounds?', options: ['A reference to zero', 'None', 'An empty vector'], correctIndex: 1, explanation: 'get represents absence as None inside an Option.' },
+      { question: 'What is the usual effect of vector indexing with an invalid index?', options: ['It silently returns None', 'It inserts a default element', 'The program panics'], correctIndex: 2, explanation: 'Indexing performs a bounds check and panics when the position does not exist.' },
     ],
   },
 ];

@@ -9,8 +9,8 @@ export const abstractionLessons: LessonSeed[] = [
       { title: 'Choose static or dynamic dispatch', body: 'A generic bound usually uses monomorphization: the compiler generates specialized code for concrete types. An impl Trait argument is concise generic syntax. A dyn Trait reference enables dynamic dispatch when a collection needs values of different implementing types.', code: 'fn label(item: &impl std::fmt::Display) -> String {\n    format!("item={item}")\n}' },
     ], takeaway: 'Generics reuse implementations; trait bounds state required behavior, while dyn Trait supports runtime polymorphism.', resourceUrl: 'https://doc.rust-lang.org/book/ch10-00-generics.html',
     quizzes: [
-      { question: 'What does a trait bound communicate?', options: ['Required behavior of a generic type', 'The memory size of a value', 'A function’s return lifetime'], correctIndex: 0, explanation: 'Trait bounds constrain generic types to implement required methods or behavior.' },
-      { question: 'Which form uses runtime dynamic dispatch?', options: ['&dyn Display', 'T: Display', 'impl Display'], correctIndex: 0, explanation: 'A trait object such as &dyn Display dispatches through a runtime vtable.' },
+      { question: 'What does a trait bound communicate?', options: ['The memory size of a value', 'A function’s return lifetime', 'Required behavior of a generic type'], correctIndex: 2, explanation: 'Trait bounds constrain generic types to implement required methods or behavior.' },
+      { question: 'Which form uses runtime dynamic dispatch?', options: ['T: Display', 'impl Display', '&dyn Display'], correctIndex: 2, explanation: 'A trait object such as &dyn Display dispatches through a runtime vtable.' },
     ],
   },
   {
@@ -21,7 +21,7 @@ export const abstractionLessons: LessonSeed[] = [
       { title: 'Structs can store references', body: 'A struct holding a reference must declare a lifetime parameter so instances cannot outlive their referenced data. Owned data such as String avoids that borrowing relationship when ownership is the better design.', code: `struct Excerpt<'a> { text: &'a str }\nlet novel = String::from("Once upon a time.");\nlet excerpt = Excerpt { text: &novel };\nprintln!("{}", excerpt.text);` },
     ], takeaway: 'Lifetime annotations express how references relate; they constrain validity and never make borrowed data live longer.', resourceUrl: 'https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html',
     quizzes: [
-      { question: 'What does a lifetime annotation express?', options: ['A relationship between reference validity regions', 'A runtime timer', 'A guarantee that data is static'], correctIndex: 0, explanation: 'Annotations describe relationships the borrow checker must verify.' },
+      { question: 'What does a lifetime annotation express?', options: ['A runtime timer', 'A guarantee that data is static', 'A relationship between reference validity regions'], correctIndex: 2, explanation: 'Annotations describe relationships the borrow checker must verify.' },
       { question: 'Does writing a lifetime annotation extend the referenced value’s life?', options: ['No, it only states a constraint', 'Yes, it moves data to static storage', 'Yes, but only for strings'], correctIndex: 0, explanation: 'Lifetime syntax does not change storage duration or ownership.' },
     ],
   },
@@ -33,8 +33,8 @@ export const abstractionLessons: LessonSeed[] = [
       { title: 'Build a pipeline with adapters', body: 'Iterator methods make transformations composable. filter keeps matching items, map transforms them, and sum consumes the iterator to produce a total. Since adapters are lazy, adding one does not traverse items until a consumer is called.', code: 'let total: i32 = [1, 2, 3, 4]\n    .iter()\n    .filter(|value| **value % 2 == 0)\n    .map(|value| value * 10)\n    .sum();' },
     ], takeaway: 'Closures make capture behavior explicit when needed, and iterator pipelines stay lazy until a consuming operation executes.', resourceUrl: 'https://doc.rust-lang.org/book/ch13-01-closures.html',
     quizzes: [
-      { question: 'What does move specify on a closure?', options: ['Capture environment values by value', 'Execute the closure immediately', 'Make all captured types Copy'], correctIndex: 0, explanation: 'move forces captured values to be moved or copied into the closure.' },
-      { question: 'When does a lazy iterator pipeline process its items?', options: ['When a consumer such as sum runs', 'When map is written', 'When the source array is declared'], correctIndex: 0, explanation: 'Adapters are lazy; a consumer drives iteration.' },
+      { question: 'What does move specify on a closure?', options: ['Execute the closure immediately', 'Make all captured types Copy', 'Capture environment values by value'], correctIndex: 2, explanation: 'move forces captured values to be moved or copied into the closure.' },
+      { question: 'When does a lazy iterator pipeline process its items?', options: ['When map is written', 'When a consumer such as sum runs', 'When the source array is declared'], correctIndex: 1, explanation: 'Adapters are lazy; a consumer drives iteration.' },
     ],
   },
   {
@@ -45,8 +45,8 @@ export const abstractionLessons: LessonSeed[] = [
       { title: 'Reserve panic for broken assumptions', body: 'A panic is suitable for a violated invariant or a condition the program cannot reasonably recover from. Invalid user input, missing files, and network errors are usually expected possibilities and should normally flow through Result. Handle errors where enough context exists to choose a response.', code: 'fn main() {\n    match parse_port("8080") {\n        Ok(port) => println!("listening on {port}"),\n        Err(error) => eprintln!("invalid port: {error}"),\n    }\n}' },
     ], takeaway: 'Return structured errors for expected failures, add useful context, and reserve panic for violated invariants.', resourceUrl: 'https://doc.rust-lang.org/book/ch09-00-error-handling.html',
     quizzes: [
-      { question: 'Which return type naturally communicates either a value or failure?', options: ['Result<T, E>', 'bool', 'String'], correctIndex: 0, explanation: 'Result preserves success data and an error value for the caller.' },
-      { question: 'Which case is generally a better fit for Result than panic?', options: ['A user provides an invalid port', 'An internal invariant is impossible', 'A programmer asserts a proven condition'], correctIndex: 0, explanation: 'Invalid external input is expected and should be reported or handled.' },
+      { question: 'Which return type naturally communicates either a value or failure?', options: ['bool', 'String', 'Result<T, E>'], correctIndex: 2, explanation: 'Result preserves success data and an error value for the caller.' },
+      { question: 'Which case is generally a better fit for Result than panic?', options: ['An internal invariant is impossible', 'A user provides an invalid port', 'A programmer asserts a proven condition'], correctIndex: 1, explanation: 'Invalid external input is expected and should be reported or handled.' },
     ],
   },
 ];

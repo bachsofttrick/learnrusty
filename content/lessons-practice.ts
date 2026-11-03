@@ -9,7 +9,7 @@ export const practiceLessons: LessonSeed[] = [
       { title: 'if let handles one case', body: 'When only one pattern matters, if let provides a concise alternative to a full match. Use an else branch when other cases need behavior; otherwise the intentionally ignored alternatives remain clear.', code: 'let config = Some(3);\nif let Some(level) = config {\n    println!("level {level}");\n}' },
     ], takeaway: 'Enums represent a closed set of alternatives, and exhaustive match makes each alternative explicit.', resourceUrl: 'https://doc.rust-lang.org/book/ch06-00-enums.html',
     quizzes: [
-      { question: 'Why does match require coverage of every enum variant?', options: ['To make handling exhaustive', 'To infer mutability', 'To allocate variants'], correctIndex: 0, explanation: 'Exhaustiveness ensures each possible value has defined behavior.' },
+      { question: 'Why does match require coverage of every enum variant?', options: ['To infer mutability', 'To allocate variants', 'To make handling exhaustive'], correctIndex: 2, explanation: 'Exhaustiveness ensures each possible value has defined behavior.' },
       { question: 'Which construct is concise when handling one pattern?', options: ['if let', 'while let only', 'loop let'], correctIndex: 0, explanation: 'if let matches one pattern and can optionally include an else branch.' },
     ],
   },
@@ -21,8 +21,8 @@ export const practiceLessons: LessonSeed[] = [
       { title: 'Propagate with question mark', body: 'The ? operator returns an Err early from a function whose error type can represent the propagated error. On success it extracts the inner value and continues. It is shorthand for propagation, not a replacement for deciding how errors should reach a user.', code: 'fn word_count(path: &str) -> Result<usize, std::io::Error> {\n    let text = std::fs::read_to_string(path)?;\n    Ok(text.split_whitespace().count())\n}' },
     ], takeaway: 'Use Option for possible absence and Result for recoverable failure; ? propagates errors from compatible return types.', resourceUrl: 'https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html',
     quizzes: [
-      { question: 'Which type represents success or a recoverable error?', options: ['Result<T, E>', 'Option<T>', 'Vec<T>'], correctIndex: 0, explanation: 'Result contains either Ok(T) or Err(E).' },
-      { question: 'What does ? do to an Err in a Result-returning function?', options: ['Returns the error early', 'Silently converts it to None', 'Retries the operation'], correctIndex: 0, explanation: '? propagates the error to the caller when compatible.' },
+      { question: 'Which type represents success or a recoverable error?', options: ['Option<T>', 'Result<T, E>', 'Vec<T>'], correctIndex: 1, explanation: 'Result contains either Ok(T) or Err(E).' },
+      { question: 'What does ? do to an Err in a Result-returning function?', options: ['Silently converts it to None', 'Retries the operation', 'Returns the error early'], correctIndex: 2, explanation: '? propagates the error to the caller when compatible.' },
     ],
   },
   {
@@ -33,8 +33,8 @@ export const practiceLessons: LessonSeed[] = [
       { title: 'Borrow or consume deliberately', body: 'iter borrows each item, iter_mut lends mutable access, and into_iter consumes the collection into owned items. Choose based on whether the collection must remain usable and whether items need to be changed or transferred.', code: 'let values = vec![2, 4, 6];\nlet sum: i32 = values.iter().sum();\nprintln!("sum={sum}, still {} items", values.len());' },
     ], takeaway: 'Choose collections for their data shape and choose iter, iter_mut, or into_iter according to ownership needs.', resourceUrl: 'https://doc.rust-lang.org/book/ch08-03-hash-maps.html',
     quizzes: [
-      { question: 'When does a map adapter such as map usually execute its closure?', options: ['When a consuming iterator operation runs', 'Immediately on creation', 'Only during compilation'], correctIndex: 0, explanation: 'Iterator adapters are lazy until a consumer such as collect or sum runs.' },
-      { question: 'Which method consumes a collection into owned iterator items?', options: ['into_iter()', 'iter()', 'as_ref()'], correctIndex: 0, explanation: 'into_iter takes ownership and yields owned items when the collection supports it.' },
+      { question: 'When does a map adapter such as map usually execute its closure?', options: ['Immediately on creation', 'Only during compilation', 'When a consuming iterator operation runs'], correctIndex: 2, explanation: 'Iterator adapters are lazy until a consumer such as collect or sum runs.' },
+      { question: 'Which method consumes a collection into owned iterator items?', options: ['iter()', 'into_iter()', 'as_ref()'], correctIndex: 1, explanation: 'into_iter takes ownership and yields owned items when the collection supports it.' },
     ],
   },
   {
@@ -46,7 +46,7 @@ export const practiceLessons: LessonSeed[] = [
     ], takeaway: 'Modules organize visibility, while focused unit tests encode expected behavior and run with cargo test.', resourceUrl: 'https://doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html',
     quizzes: [
       { question: 'What is the default visibility of a module item?', options: ['Private', 'Public', 'Visible only to binaries'], correctIndex: 0, explanation: 'Rust items are private by default; pub makes selected items accessible.' },
-      { question: 'Which command runs Rust tests in a Cargo package?', options: ['cargo test', 'cargo check-test', 'rustc --test-all'], correctIndex: 0, explanation: 'cargo test builds and runs the package test suite.' },
+      { question: 'Which command runs Rust tests in a Cargo package?', options: ['cargo check-test', 'rustc --test-all', 'cargo test'], correctIndex: 2, explanation: 'cargo test builds and runs the package test suite.' },
     ],
   },
 ];

@@ -56,6 +56,16 @@ describe('curriculum integrity', () => {
     }
   });
 
+  it('distributes correct quiz answers across all three option positions', () => {
+    const positionCounts = [0, 0, 0];
+    for (const lesson of lessons) {
+      for (const quiz of lesson.quizzes) positionCounts[quiz.correctIndex] += 1;
+    }
+
+    expect(positionCounts.every((count) => count > 0)).toBe(true);
+    expect(Math.max(...positionCounts) / lessons.reduce((total, lesson) => total + lesson.quizzes.length, 0)).toBeLessThanOrEqual(0.6);
+  });
+
   it('contains twelve deterministic fill-in challenges with explicit canonical answers', () => {
     expect(challenges).toHaveLength(12);
     expect(new Set(challenges.map((challenge) => challenge.id)).size).toBe(challenges.length);
