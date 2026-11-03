@@ -1,0 +1,251 @@
+.page-intro {
+  margin: 3px 0 25px;
+}
+.page-intro h1 {
+  font-size: 34px;
+  margin: 10px 0 8px;
+}
+.intro-with-action {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+}
+.path-toolbar,
+.practice-toolbar,
+.notes-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.path-search {
+  height: 36px;
+  width: 240px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: #8a8c85;
+}
+.path-search input {
+  font-size: 11px;
+}
+.path-search input:focus-visible {
+  outline: none;
+}
+.path-search:focus-within {
+  border-color: #c98267;
+  box-shadow: 0 0 0 2px #c9826725;
+}
+.filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.filter-pills button,
+.bookmark-filter {
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #777970;
+  font-size: 14px;
+  padding: 0 10px;
+}
+.filter-pills button:hover,
+.bookmark-filter:hover {
+  background: #f0eee9;
+}
+.filter-pills button.selected,
+.bookmark-filter.selected {
+  background: #f3e9e3;
+  color: #a4563c;
+  border-color: #eadbd1;
+}
+.bookmark-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.path-groups {
+  display: grid;
+  gap: 18px;
+}
+.path-module {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.path-module-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px 18px;
+  border-bottom: 1px solid #f0eee9;
+}
+.path-module-heading > div {
+  flex: 1;
+  min-width: 0;
+}
+.path-index {
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+}
+.path-module-heading .eyebrow {
+  font-size: 12px;
+}
+.path-module-heading h2 {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 400;
+  margin: 3px 0;
+}
+.path-module-heading p {
+  font-size: 16px;
+  color: #858780;
+  margin: 0;
+}
+.path-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: #999a93;
+  white-space: nowrap;
+}
+.lesson-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #f3f1ec;
+  padding: 0 12px;
+}
+.lesson-row:last-child {
+  border-bottom: 0;
+}
+.lesson-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 5px;
+  border: 0;
+  background: #fff;
+  text-align: left;
+}
+.lesson-open:hover .lesson-title strong {
+  color: #a35339;
+}
+.lesson-status {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #e4e1d9;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #fff;
+}
+.lesson-status > span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #dedbd3;
+}
+.lesson-status.done {
+  background: #748866;
+  border-color: #748866;
+}
+.lesson-title {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.lesson-title strong {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lesson-title small {
+  font-size: 12px;
+  color: #96978f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lesson-duration,
+.lesson-xp {
+  font-size: 12px;
+  color: #8c8e86;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.lesson-xp {
+  color: #a47055;
+  min-width: 40px;
+  justify-content: flex-end;
+}
+.bookmark-button {
+  height: 32px;
+  width: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #9b887a;
+  border-radius: 5px;
+}
+.bookmark-button:hover {
+  background: #f8f1ed;
+  color: #a4563c;
+}
+.bookmark-button:disabled {
+  opacity: 0.5;
+}
+.empty-state {
+  min-height: 240px;
+  padding: 35px 20px;
+  border: 1px dashed #dfdcd4;
+  border-radius: 9px;
+  background: #fff;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  color: #ad765e;
+}
+.empty-state h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 21px;
+  color: #343a33;
+  margin: 12px 0 5px;
+}
+.empty-state p {
+  font-size: 14px;
+  color: #858780;
+  max-width: 350px;
+  line-height: 1.7;
+  margin: 0 0 14px;
+}
+.inline-error {
+  font-size: 11px;
+  color: #a54b3a;
+  background: #fff4f1;
+  border: 1px solid #f0d5cb;
+  padding: 9px 11px;
+  border-radius: 5px;
+}

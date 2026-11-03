@@ -1,0 +1,152 @@
+@media (max-width: 900px) {
+  .sidebar {
+    width: 250px;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform 0.22s ease,
+      visibility 0.22s;
+    box-shadow: 12px 0 35px #24282015;
+  }
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+  .main-area {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+  }
+  .mobile-menu {
+    position: fixed;
+    z-index: 45;
+    top: 15px;
+    left: 13px;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    color: #62665e;
+  }
+  .mobile-menu svg {
+    width: 17px;
+    height: 17px;
+  }
+  .scrim {
+    position: fixed;
+    z-index: 25;
+    inset: 0;
+    border: 0;
+    background: #1f241e66;
+  }
+  .topbar {
+    padding-left: 58px;
+    padding-right: 30px;
+  }
+  .page-content {
+    width: 100%;
+    min-width: 0;
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    padding-right: 16px;
+  }
+  .page-content {
+    padding: 27px 17px 25px;
+  }
+  .practice-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lesson-reader,
+  .challenge-work,
+  .quiz-panel,
+  .path-module {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .lesson-code,
+  .code-exercise pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    justify-content: flex-end;
+    padding-left: 58px;
+    padding-right: 14px;
+  }
+  .crumb > span,
+  .crumb > svg {
+    display: none;
+  }
+  .top-actions {
+    min-width: 0;
+    gap: 9px;
+  }
+  .search-wrap {
+    width: min(205px, 58vw);
+    min-width: 0;
+  }
+  .page-content {
+    padding: 24px 14px 25px;
+  }
+  .global-error {
+    margin: 12px 14px 0;
+  }
+  .module-grid,
+  .notes-grid,
+  .resource-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .challenge-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .section-heading {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .section-heading > div {
+    min-width: 0;
+    flex: 1 1 220px;
+  }
+  .section-heading > .text-link {
+    flex: 0 0 auto;
+  }
+  .path-module-heading > div {
+    min-width: 0;
+  }
+  .challenge-work,
+  .quiz-panel {
+    padding: 14px 11px;
+  }
+  .code-exercise {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .code-exercise pre,
+  .lesson-code {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 360px) {
+  .search-wrap {
+    width: min(205px, calc(100vw - 110px));
+  }
+}
+
+@media (max-width: 420px) {
+  .crumb {
+    display: none;
+  }
+}
