@@ -71,6 +71,7 @@ export function LessonView({
   }, [lessonId]);
   const check = async () => {
     if (
+      checking ||
       !lesson ||
       answers.length !== lesson.quizzes.length ||
       !answers.every((answer) => Number.isInteger(answer) && answer >= 0)
@@ -184,7 +185,7 @@ export function LessonView({
           Choose an answer for each question, then check your understanding.
         </p>
         {lesson.quizzes.map((quiz, qi) => (
-          <fieldset className="quiz-question" key={qi}>
+          <fieldset className="quiz-question" key={qi} disabled={checking}>
             <legend>
               <span>{String(qi + 1).padStart(2, "0")}</span>
               {quiz.question}

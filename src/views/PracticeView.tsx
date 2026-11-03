@@ -73,7 +73,7 @@ export function PracticeView({
     );
   };
   const submit = async () => {
-    if (!selected || !answer.trim()) return;
+    if (busy || !selected || !answer.trim()) return;
     const version = requestVersion.current;
     setBusy(true);
     setError("");
@@ -198,6 +198,7 @@ export function PracticeView({
                 <input
                   id="practice-answer"
                   value={answer}
+                  disabled={busy}
                   onChange={(e) => {
                     setAnswer(e.target.value);
                     setResult(null);

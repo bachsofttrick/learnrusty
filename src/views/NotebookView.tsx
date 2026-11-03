@@ -61,6 +61,7 @@ export function NotebookView({
   };
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (busy) return;
     if (!draft.title.trim() || !draft.body.trim()) {
       setError("Add a title and a note before saving.");
       return;
@@ -111,7 +112,11 @@ export function NotebookView({
           <h1>Keep what matters.</h1>
           <p>Save the little things you want to remember as you learn.</p>
         </div>
-        <button className="button button-rust" onClick={beginNew}>
+        <button
+          className="button button-rust"
+          disabled={busy}
+          onClick={beginNew}
+        >
           <Plus size={16} /> New note
         </button>
       </div>
@@ -152,6 +157,7 @@ export function NotebookView({
               type="button"
               className="icon-button"
               aria-label="Close editor"
+              disabled={busy}
               onClick={() => setEditing(null)}
             >
               <X size={18} />
@@ -161,6 +167,7 @@ export function NotebookView({
             Title
             <input
               required
+              disabled={busy}
               maxLength={120}
               value={draft.title}
               onChange={(e) => setDraft({ ...draft, title: e.target.value })}
@@ -171,6 +178,7 @@ export function NotebookView({
             Your note
             <textarea
               required
+              disabled={busy}
               maxLength={10000}
               rows={6}
               value={draft.body}
@@ -182,6 +190,7 @@ export function NotebookView({
             Related lesson{" "}
             <select
               value={draft.lessonId ?? ""}
+              disabled={busy}
               onChange={(e) =>
                 setDraft({ ...draft, lessonId: e.target.value || null })
               }
@@ -198,6 +207,7 @@ export function NotebookView({
             <button
               type="button"
               className="button button-outline"
+              disabled={busy}
               onClick={() => setEditing(null)}
             >
               Cancel
@@ -214,6 +224,7 @@ export function NotebookView({
             <article className="note-card" key={note.id}>
               <button
                 className="note-card-open"
+                disabled={busy}
                 onClick={() => beginEdit(note)}
               >
                 <span className="note-icon">
@@ -227,6 +238,10 @@ export function NotebookView({
                   <a
                     href={`#/lesson/${encodeURIComponent(note.lessonId)}`}
                     aria-label={`Open lesson: ${lessonTitle(note.lessonId)}`}
+                    aria-disabled={busy}
+                    onClick={(event) => {
+                      if (busy) event.preventDefault();
+                    }}
                   >
                     {lessonTitle(note.lessonId)} <ArrowUpRight size={12} />
                   </a>
@@ -240,6 +255,7 @@ export function NotebookView({
               <button
                 className="note-delete"
                 aria-label={`Delete ${note.title}`}
+                disabled={busy}
                 onClick={() => {
                   setError("");
                   setConfirmDelete(note.id);
@@ -265,7 +281,11 @@ export function NotebookView({
                 : "Capture a useful example, a new idea, or a question to come back to."}
             </p>
             {!search && (
-              <button className="button button-outline" onClick={beginNew}>
+              <button
+                className="button button-outline"
+                disabled={busy}
+                onClick={beginNew}
+              >
                 <Plus size={15} /> Write your first note
               </button>
             )}
