@@ -5,7 +5,7 @@
   margin: 5px 0 27px;
 }
 .eyebrow {
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 1.35px;
   font-weight: 700;
   color: #9a7161;
@@ -54,12 +54,12 @@
   margin: 0 29px 7px 20px;
 }
 .welcome-stamp > span {
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 2px;
 }
 .welcome-stamp strong {
   font-family: var(--serif);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 1.02;
   margin-top: 3px;
@@ -101,7 +101,7 @@
   max-width: 470px;
 }
 .hero-kicker {
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 1.4px;
   color: #c2c8be;
   font-weight: 700;
@@ -189,7 +189,7 @@
   padding: 0 10px;
   gap: 9px;
   color: #a7afa6;
-  font-size: 12px;
+  font-size: 14px;
 }
 .terminal-lights {
   display: flex;
@@ -209,7 +209,7 @@
 }
 .terminal-lang {
   margin-left: auto;
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 1px;
   color: #7c897e;
 }
@@ -240,7 +240,7 @@
   padding-top: 7px;
   border-top: 1px solid #ffffff10;
   color: #b4c1b2;
-  font-size: 12px;
+  font-size: 14px;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -295,7 +295,7 @@
   stroke-width: 1.8;
 }
 .stat-top span {
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.85px;
   font-weight: 700;
   color: #8d8e87;
@@ -310,7 +310,7 @@
   color: #343933;
 }
 .stat-card > small {
-  font-size: 12px;
+  font-size: 14px;
   color: #a0a098;
 }
 .section-heading {
@@ -330,7 +330,7 @@
 .section-heading p {
   margin: 0;
   color: #8d8e87;
-  font-size: 12px;
+  font-size: 14px;
 }
 .text-link {
   display: inline-flex;
@@ -411,7 +411,7 @@
   border-radius: 4px;
   background: #f4f1eb;
   color: #77796f;
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.35px;
   font-weight: 600;
 }
@@ -444,7 +444,7 @@
   gap: 13px;
   margin: 12px 0 11px;
   color: #8a8b84;
-  font-size: 12px;
+  font-size: 14px;
 }
 .module-meta span {
   display: flex;
@@ -472,7 +472,7 @@
   align-items: center;
   justify-content: space-between;
   color: #96978f;
-  font-size: 12px;
+  font-size: 14px;
   padding-top: 8px;
 }
 .module-foot button,

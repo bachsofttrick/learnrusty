@@ -108,7 +108,7 @@ button {
   z-index: 1;
 }
 .side-caption {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 1.35px;
   color: #a0a099;
@@ -186,12 +186,12 @@ button {
 }
 .workspace-card strong,
 .profile strong {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 }
 .workspace-card span,
 .profile span {
-  font-size: 12px;
+  font-size: 14px;
   color: #8b8c84;
 }
 .online-dot {
@@ -210,10 +210,10 @@ button {
   gap: 9px;
 }
 .profile strong {
-  font-size: 12px;
+  font-size: 14px;
 }
 .profile span {
-  font-size: 12px;
+  font-size: 14px;
 }
 .avatar {
   width: 31px;
@@ -224,7 +224,7 @@ button {
   color: #87573f;
   display: grid;
   place-items: center;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.3px;
   flex: none;
@@ -236,7 +236,7 @@ button {
 .side-footer {
   padding: 0 3px;
   color: #a4a39c;
-  font-size: 12px;
+  font-size: 14px;
 }
 .side-footer span {
   padding: 0 4px;
@@ -264,7 +264,7 @@ button {
   align-items: center;
   gap: 9px;
   color: #92938c;
-  font-size: 13px;
+  font-size: 14px;
 }
 .crumb strong {
   font-weight: 600;
@@ -346,11 +346,11 @@ button {
   min-width: 0;
 }
 .search-results button strong {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--ink);
 }
 .search-results button small {
-  font-size: 12px;
+  font-size: 14px;
   color: #888;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -359,7 +359,7 @@ button {
 .search-results p {
   padding: 9px;
   color: #777;
-  font-size: 12px;
+  font-size: 14px;
 }
 .page-content {
   max-width: 1280px;
@@ -376,7 +376,7 @@ button {
   padding: 10px 13px;
   border-radius: 7px;
   color: #954b34;
-  font-size: 12px;
+  font-size: 14px;
   display: flex;
   justify-content: space-between;
 }
@@ -394,7 +394,7 @@ button {
   justify-content: center;
   gap: 10px;
   color: #81837d;
-  font-size: 12px;
+  font-size: 14px;
 }
 .spinner {
   animation: spin 0.9s linear infinite;

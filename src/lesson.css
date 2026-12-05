@@ -11,7 +11,7 @@
   color: #8c8e86;
   background: transparent;
   border: 0;
-  font-size: 12px;
+  font-size: 14px;
 }
 .back-link:hover {
   color: #a4563c;
@@ -21,7 +21,7 @@
   align-items: center;
   gap: 11px;
   color: #999a92;
-  font-size: 12px;
+  font-size: 14px;
 }
 .lesson-topline .bookmark-button {
   margin-left: auto;
@@ -82,7 +82,7 @@
   border-radius: 7px;
   overflow: auto;
   font:
-    12px/1.8 ui-monospace,
+    14px/1.8 ui-monospace,
     SFMono-Regular,
     Menlo,
     monospace;
@@ -140,7 +140,7 @@
 }
 .quiz-question legend span {
   color: #b57052;
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.5px;
   padding-top: 3px;
 }
@@ -239,7 +239,7 @@
   align-items: center;
   gap: 5px;
   color: #728065;
-  font-size: 12px;
+  font-size: 14px;
 }
 .quiz-actions .button {
   min-height: 44px;
@@ -274,12 +274,12 @@
   flex: 1;
 }
 .lesson-resource small {
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 1px;
   color: #a0735e;
   font-weight: 700;
 }
 .lesson-resource strong {
-  font-size: 12px;
+  font-size: 14px;
   color: #484d46;
 }

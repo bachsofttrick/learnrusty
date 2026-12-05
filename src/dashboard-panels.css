@@ -39,7 +39,7 @@
   font-weight: 600;
 }
 .goal-count span {
-  font-size: 12px;
+  font-size: 14px;
   color: #888a82;
 }
 .goal-track {
@@ -61,7 +61,7 @@
   align-items: center;
   margin-top: 8px;
   color: #8d8e87;
-  font-size: 12px;
+  font-size: 14px;
   gap: 8px;
 }
 .goal-bottom label {
@@ -74,13 +74,13 @@
   background: #f7f5f1;
   border-radius: 4px;
   color: #66685f;
-  font-size: 12px;
+  font-size: 14px;
   padding: 5px;
 }
 .activity-label {
   margin-top: 13px;
   color: #a09f97;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.85px;
 }
@@ -102,14 +102,14 @@
   background: #f2f0ea;
   display: grid;
   place-items: center;
-  font-size: 12px;
+  font-size: 14px;
   color: #fff;
 }
 .activity-day > span.activity-active {
   background: color-mix(in srgb, #768a68 calc(var(--activity) * 100%), #d7ddd0);
 }
 .activity-day small {
-  font-size: 12px;
+  font-size: 14px;
 }
 .next-panel {
   position: relative;
@@ -148,7 +148,7 @@
 .page-footer {
   text-align: center;
   color: #aaa9a1;
-  font-size: 12px;
+  font-size: 14px;
   padding: 26px 0 0;
 }
 .page-footer span {
@@ -205,7 +205,7 @@
     gap: 5px;
   }
   .stat-top span {
-    font-size: 12px;
+    font-size: 14px;
     letter-spacing: 0.4px;
   }
   .section-heading {
@@ -215,6 +215,6 @@
     font-size: 19px;
   }
   .section-heading > .text-link {
-    font-size: 12px;
+    font-size: 14px;
   }
 }

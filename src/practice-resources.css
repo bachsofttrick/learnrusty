@@ -31,7 +31,7 @@
   align-items: center;
   gap: 5px;
   color: #a4563c;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -41,7 +41,7 @@
 .challenge-count,
 .notes-toolbar > span {
   color: #92938b;
-  font-size: 12px;
+  font-size: 14px;
 }
 .practice-layout {
   display: grid;
@@ -80,7 +80,7 @@
   border-radius: 6px;
   background: #f3f0ea;
   color: #9c725c;
-  font-size: 12px;
+  font-size: 14px;
 }
 .challenge-list-item > span:nth-child(2) {
   display: grid;
@@ -89,17 +89,17 @@
   flex: 1;
 }
 .challenge-list-item strong {
-  font-size: 12px;
+  font-size: 14px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .challenge-list-item small {
-  font-size: 12px;
+  font-size: 14px;
   color: #92938b;
 }
 .done-tag {
-  font-size: 12px;
+  font-size: 14px;
   color: #68815e;
 }
 .challenge-work {
@@ -115,7 +115,7 @@
   gap: 10px;
 }
 .challenge-header .eyebrow {
-  font-size: 12px;
+  font-size: 14px;
 }
 .challenge-header .eyebrow span {
   padding: 0 4px;
@@ -135,7 +135,7 @@
   color: #9b7742;
   padding: 6px 8px;
   border-radius: 5px;
-  font-size: 12px;
+  font-size: 14px;
   white-space: nowrap;
 }
 .challenge-work > p {
@@ -161,13 +161,13 @@
   align-items: center;
   gap: 7px;
   color: #aab6aa;
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.6px;
 }
 .code-exercise-title span {
   margin-left: auto;
   color: #8d9b8c;
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 1px;
 }
 .code-exercise pre {
@@ -175,7 +175,7 @@
   padding: 17px 15px;
   overflow: auto;
   font:
-    12px/1.8 ui-monospace,
+    14px/1.8 ui-monospace,
     SFMono-Regular,
     Menlo,
     monospace;
@@ -221,7 +221,7 @@
   margin: 4px 0;
 }
 .challenge-result small {
-  font-size: 12px;
+  font-size: 14px;
   color: #718269;
 }
 .hint-row {
@@ -253,7 +253,7 @@
   margin-top: 14px;
   padding-top: 11px;
   color: #999a93;
-  font-size: 12px;
+  font-size: 14px;
 }
 .resource-callout {
   margin: 0 0 20px;
@@ -292,7 +292,7 @@
   margin-bottom: 12px;
 }
 .resource-card > .eyebrow {
-  font-size: 12px;
+  font-size: 14px;
 }
 .resource-card h2 {
   font-size: 16px;
@@ -310,12 +310,12 @@
   align-items: center;
   gap: 5px;
   color: #a4563c;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 }
 .resource-disclaimer {
   text-align: center;
-  font-size: 12px;
+  font-size: 14px;
   color: #a0a098;
   margin-top: 20px;
 }

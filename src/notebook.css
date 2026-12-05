@@ -110,7 +110,7 @@
   justify-content: space-between;
   gap: 6px;
   color: #a06b51;
-  font-size: 12px;
+  font-size: 14px;
 }
 .note-card-foot > span {
   display: flex;
@@ -200,7 +200,7 @@
     padding: 8px;
   }
   .challenge-list-item strong {
-    font-size: 12px;
+    font-size: 14px;
   }
 }
 @media (max-width: 560px) {
@@ -213,7 +213,7 @@
   .intro-with-action .button {
     min-height: 33px;
     padding: 0 9px;
-    font-size: 12px;
+    font-size: 14px;
   }
   .path-toolbar {
     flex-wrap: wrap;
@@ -243,7 +243,7 @@
     line-height: 1.5;
   }
   .path-count {
-    font-size: 12px;
+    font-size: 14px;
   }
   .lesson-row {
     padding: 0 6px;
@@ -256,10 +256,10 @@
     font-size: 14px;
   }
   .lesson-title small {
-    font-size: 12px;
+    font-size: 14px;
   }
   .lesson-duration {
-    font-size: 12px;
+    font-size: 14px;
   }
   .lesson-xp {
     display: none;
@@ -305,10 +305,10 @@
     height: 21px;
   }
   .challenge-list-item small {
-    font-size: 12px;
+    font-size: 14px;
   }
   .challenge-list-item strong {
-    font-size: 12px;
+    font-size: 14px;
   }
   .challenge-work {
     padding: 14px 11px;
@@ -326,7 +326,7 @@
     margin-left: auto;
   }
   .challenge-bottom {
-    font-size: 12px;
+    font-size: 14px;
   }
   .notes-grid,
   .resource-grid {
@@ -374,7 +374,7 @@
 .note-saved {
   margin: -10px 0 14px;
   color: #587650;
-  font-size: 12px;
+  font-size: 14px;
 }
 .note-card {
   display: flex;
